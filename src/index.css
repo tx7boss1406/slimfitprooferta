@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === DESIGN SYSTEM PRINCIPAL === */
+@layer base {
+  :root {
+    --background: 330 60% 97%; /* FUNDO ROSA */
+    --foreground: 260 10% 20%;
+
+    /* ---- AQUI O CARD DO QUIZZ ---- */
+    --card: 330 60% 96%;
+    --card-foreground: 260 10% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 40% 8%;
+
+    --primary: 275 52% 36%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 246 40% 97%;
+    --secondary-foreground: 220 40% 8%;
+
+    --muted: 246 30% 94%;
+    --muted-foreground: 220 20% 50%;
+
+    --accent: 275 52% 36%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --danger: 0 84% 60%;
+    --danger-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 246 25% 88%;
+    --input: 246 25% 88%;
+    --ring: 275 52% 36%;
+
+    --radius: 0.75rem;
+
+    --gradient-chameleon: linear-gradient(90deg, hsl(275, 52%, 36%), hsl(330, 52%, 50%), hsl(25, 85%, 55%), hsl(275, 52%, 36%));
+    --shadow-soft: 0 4px 20px -4px rgba(107, 46, 142, 0.15);
+    --shadow-medium: 0 8px 30px -6px rgba(107, 46, 142, 0.25);
+  }
+
+  .dark {
+    --background: 220 40% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 220 35% 12%;
+    --card-foreground: 0 0% 98%;
+  }
+}
+
+/* === BASE === */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+}
+
+/* === COMPONENTES === */
+@layer components {
+  .chameleon-text {
+    background: var(--gradient-chameleon);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: chameleon 6s ease infinite;
+  }
+
+  .card-elevated {
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+  }
+
+  .card-elevated:hover {
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary {
+    @apply bg-success text-success-foreground hover:opacity-90 transition-all duration-200;
+    animation: pulse-glow 2s infinite;
+  }
+
+  .phone-mockup {
+    box-shadow: 0 20px 60px -10px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Ajustes diretos */
+.bg-background { background-color: hsl(var(--background)); }
+.bg-card { background-color: hsl(var(--card)); }
+.bg-popover { background-color: hsl(var(--popover)); }
