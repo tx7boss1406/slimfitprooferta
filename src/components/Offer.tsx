@@ -178,14 +178,18 @@ const Offer = ({ email }: OfferProps) => {
     </span>
 
     <span
-  className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-green-400 via-emerald-500 to-lime-400 bg-clip-text text-transparent animate-[gradientShift_4s_ease_infinite]"
->
-
+      className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-green-400 via-emerald-500 to-lime-400 bg-clip-text text-transparent animate-[gradientShift_4s_ease_infinite]"
+    >
       R$ {totalPrice.toFixed(2).replace('.', ',')}
     </span>
   </div>
 
-  <Button className="w-full bg-foreground text-background font-semibold text-lg md:text-xl py-5 md:py-6 rounded-lg shadow hover:opacity-90 transition-all duration-200">
+  <Button
+    className="w-full bg-foreground text-background font-semibold text-lg md:text-xl py-5 md:py-6 rounded-lg shadow hover:opacity-90 transition-all duration-200"
+    onClick={() => {
+      window.location.href = "https://pay.kirvano.com/5aa76f19-eecf-452d-8379-d51f695884ca";
+    }}
+  >
     Eu quero o SlimFitPro
   </Button>
 
@@ -193,6 +197,7 @@ const Offer = ({ email }: OfferProps) => {
     Parcelamento em até <strong>2x</strong> disponível
   </div>
 </Card>
+
 
 
          {/* Guarantee */}
